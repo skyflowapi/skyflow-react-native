@@ -272,6 +272,8 @@ The following collection elements are supported in the React Native SDK:
 - `InputFieldElement` 
   
 The InputFieldElement type is a custom UI element without any built-in validations. See the section on [validations](#validations) for more information.
+
+`CardHolderNameElement` and `InputFieldElement` turn off autocorrect, spell check, keyboard suggestions, and autofill. The keyboard and the operating system then don't learn or suggest the values users enter. You can't turn these features back on through props.
   
 
 Along with the collect element props you can define other options that take an object of optional parameters as described below:
@@ -1220,6 +1222,8 @@ The following collection elements are supported in the React Native SDK:
 - `InputFieldElement` 
   
 The InputFieldElement type is a custom UI element without any built-in validations. See the section on [validations](#validations) for more information.
+
+`CardHolderNameElement` and `InputFieldElement` turn off autocorrect, spell check, keyboard suggestions, and autofill. The keyboard and the operating system then don't learn or suggest the values users enter. You can't turn these features back on through props.
   
 
 Along with the collect element props you can define other options that take an object of optional parameters as described below:
