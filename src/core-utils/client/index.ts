@@ -83,7 +83,15 @@ class Client {
         const requestId = headerMap['x-request-id'];
         if (httpRequest.status < 200 || httpRequest.status >= 400) {
           if (contentType && contentType.includes('application/json')) {
-            let description = JSON.parse(httpRequest.response);
+            let description;
+            try {
+              description = JSON.parse(httpRequest.response);
+            } catch {
+              // Never surface the raw body, it could contain sensitive data.
+              description = requestId
+                ? `${logs.errorLogs.ERROR_OCCURRED} - requestId: ${requestId}`
+                : logs.errorLogs.ERROR_OCCURRED;
+            }
             if (description?.error?.message) {
               description = requestId
                 ? `${description?.error?.message} - requestId: ${requestId}`
@@ -126,9 +134,28 @@ class Client {
               )
             );
           }
+          return;
         }
         if (contentType && contentType.includes('application/json')) {
-          resolve(JSON.parse(httpRequest.response));
+          try {
+            resolve(JSON.parse(httpRequest.response));
+          } catch {
+            const { code, description } =
+              SKYFLOW_ERROR_CODE.INVALID_JSON_RESPONSE;
+            reject(
+              new SkyflowError(
+                {
+                  code,
+                  description: requestId
+                    ? `${description} - requestId: ${requestId}`
+                    : description,
+                },
+                [],
+                true
+              )
+            );
+          }
+          return;
         }
         resolve(httpRequest.response);
       };

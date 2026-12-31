@@ -2,6 +2,7 @@
  Copyright (c) 2022 Skyflow, Inc.
 */
 import { jwtDecode, JwtPayload } from 'jwt-decode';
+import { withAtob } from './base64';
 
 const isString = (x) => Object.prototype.toString.call(x) === '[object String]';
 
@@ -13,7 +14,7 @@ const isTokenValid = (token: string) => {
     return false;
   }
   let isJwtExpired = false;
-  const decoded: JwtPayload = jwtDecode(token);
+  const decoded: JwtPayload = withAtob(() => jwtDecode(token));
   let currentTime = new Date().getTime() / 1000;
   const expiryTime = decoded.exp;
 

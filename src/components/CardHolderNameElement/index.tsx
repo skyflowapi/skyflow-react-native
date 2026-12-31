@@ -4,7 +4,7 @@
 import React, { useEffect, useRef } from "react";
 import { Text, TextInput, View } from "react-native";
 import type CollectElement from "../../core/CollectElement";
-import { CollectElementProps, ElementType, ELEMENT_REQUIRED_ASTERISK, REQUIRED_MARK_DEFAULT_STYLE, ContainerType } from "../../utils/constants";
+import { CollectElementProps, ElementType, ELEMENT_REQUIRED_ASTERISK, REQUIRED_MARK_DEFAULT_STYLE, ContainerType, SENSITIVE_TEXT_INPUT_PROPS } from "../../utils/constants";
 import SkyflowError from "../../utils/skyflow-error";
 import SKYFLOW_ERROR_CODE from "../../utils/skyflow-error-code";
 import uuid from 'react-native-uuid';
@@ -46,6 +46,7 @@ const CardHolderNameElement: React.FC<CollectElementProps> = ({ container, optio
             </Text>)
         }
         <TextInput
+            {...SENSITIVE_TEXT_INPUT_PROPS}
             ref={textInputRef}
             value={elementValue}
             placeholder={rest.placeholder}
