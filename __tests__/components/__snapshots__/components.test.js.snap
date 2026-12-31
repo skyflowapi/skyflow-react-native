@@ -17,11 +17,16 @@ exports[`test Collect Elements Components test CardHolderNameElement component 1
     </Text>
   </Text>
   <TextInput
+    autoComplete="off"
+    autoCorrect={false}
+    importantForAutofill="no"
     onBlur={[Function]}
     onChangeText={[Function]}
     onFocus={[Function]}
     placeholder="CardHolder Name"
+    spellCheck={false}
     style={{}}
+    textContentType="none"
     value=""
   />
   <Text
@@ -244,11 +249,16 @@ exports[`test Collect Elements Components test InputFieldElement component 1`] =
     </Text>
   </Text>
   <TextInput
+    autoComplete="off"
+    autoCorrect={false}
+    importantForAutofill="no"
     onBlur={[Function]}
     onChangeText={[Function]}
     onFocus={[Function]}
     placeholder="first name"
+    spellCheck={false}
     style={{}}
+    textContentType="none"
     value=""
   />
   <Text

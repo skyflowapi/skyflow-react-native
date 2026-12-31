@@ -178,6 +178,10 @@ const SKYFLOW_ERROR_CODE = {
   },
   NETWORK_ERROR: { code: 500, description: logs.errorLogs.NETWORK_ERROR },
   CONNECTION_ERROR: { code: 400, description: logs.errorLogs.CONNECTION_ERROR },
+  INVALID_JSON_RESPONSE: {
+    code: 500,
+    description: logs.errorLogs.INVALID_JSON_RESPONSE,
+  },
   EMPTY_COLLECT_ELEMENTS: {
     code: 400,
     description: logs.errorLogs.EMPTY_COLLECT_ELEMENTS,

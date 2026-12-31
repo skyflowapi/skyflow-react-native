@@ -293,3 +293,12 @@ export interface IListItem {
   label: string;
   value: string;
 }
+
+// Stops keyboards and the OS from learning, suggesting or autofilling sensitive text input.
+export const SENSITIVE_TEXT_INPUT_PROPS = {
+  autoCorrect: false,
+  spellCheck: false,
+  autoComplete: 'off',
+  textContentType: 'none',
+  importantForAutofill: 'no',
+} as const;

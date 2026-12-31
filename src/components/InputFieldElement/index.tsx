@@ -4,7 +4,7 @@
 import React, { useEffect, useRef } from "react";
 import { Text, TextInput, View } from "react-native";
 import type CollectElement from "../../core/CollectElement";
-import { CollectElementProps, ElementType, ELEMENT_REQUIRED_ASTERISK, REQUIRED_MARK_DEFAULT_STYLE, ContainerType, CollectElementOptions } from "../../utils/constants";
+import { CollectElementProps, ElementType, ELEMENT_REQUIRED_ASTERISK, REQUIRED_MARK_DEFAULT_STYLE, ContainerType, CollectElementOptions, SENSITIVE_TEXT_INPUT_PROPS } from "../../utils/constants";
 import SkyflowError from "../../utils/skyflow-error";
 import SKYFLOW_ERROR_CODE from "../../utils/skyflow-error-code";
 import uuid from 'react-native-uuid';
@@ -48,6 +48,7 @@ const InputFieldElement: React.FC<CollectElementProps> = ({ container, options =
             </Text>)
         }
         <TextInput
+            {...SENSITIVE_TEXT_INPUT_PROPS}
             testID={rest?.testID}
             ref={textInputRef}
             value={elementValue}

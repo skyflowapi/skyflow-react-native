@@ -126,6 +126,7 @@ const logs = {
     NETWORK_ERROR:
       `${SDK_NAME_VERSION} A network error occurred. This could be a CORS issue or a dropped internet connection. It is not possible for us to know. Please reach out to skyflow if you see this error`,
     ERROR_OCCURRED: 'Error occurred.',
+    INVALID_JSON_RESPONSE: `${SDK_NAME_VERSION} Received an invalid JSON response from the server.`,
     CONNECTION_ERROR: `${SDK_NAME_VERSION} Error while initializing the connection.`,
     EMPTY_COLLECT_ELEMENTS:
     `${SDK_NAME_VERSION} collect failed. Make sure to create all elements before invoking 'collect' function.`,
