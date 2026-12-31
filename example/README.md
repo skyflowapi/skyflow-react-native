@@ -5,7 +5,8 @@ This example React Native application shows how to build data collection and rev
 This example consists of two main components: CollectElements shows how to build Skyflow Collect Elements that securely collect data, and RevealElements shows how to build Skyflow Reveal Elements that securely reveal data.
 
 ## Prerequisite
-- Node - version 14 or above. 
+- Node - version 18 or above.
+- JDK 17 (to build the Android app).
 - To run this example on Android, Android Virtual Device (which comes bundled with Android Studio).
 - To run this example on iOS, iOS Simulator (which comes with Xcode).
     
