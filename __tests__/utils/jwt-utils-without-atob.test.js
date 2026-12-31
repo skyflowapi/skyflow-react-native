@@ -49,7 +49,10 @@ describe('isTokenValid when atob is missing', () => {
 describe('isTokenValid when atob exists', () => {
   it('uses the existing atob', () => {
     const originalAtob = global.atob;
-    const existingAtob = jest.fn(originalAtob);
+    // Not based on the real atob, because Node 14 does not have one.
+    const existingAtob = jest.fn((value) =>
+      Buffer.from(value, 'base64').toString('latin1')
+    );
     global.atob = existingAtob;
     try {
       expect(isTokenValid(createToken({ exp: now() + 3600 }))).toBe(true);
